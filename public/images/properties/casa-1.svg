@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Casa moderna con jardín">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dcefe6"/>
+      <stop offset="1" stop-color="#faf3e7"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c7e6e2"/>
+      <stop offset="1" stop-color="#6ea9a5"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbf7ef"/>
+      <stop offset="1" stop-color="#e9dfcf"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <circle cx="960" cy="165" r="88" fill="#f2c56b" opacity=".9"/>
+
+  <path d="M0 548c170-70 310-54 470-14s310 22 470-18 260-16 260-16v300H0Z" fill="#d3dfcd"/>
+  <path d="M0 632c210-54 370-38 560-2s390 20 640-34v204H0Z" fill="#b9cbb2"/>
+
+  <ellipse cx="620" cy="700" rx="430" ry="46" fill="#9eb29a" opacity=".45"/>
+
+  <g>
+    <rect x="286" y="300" width="540" height="310" rx="6" fill="url(#wall)"/>
+    <rect x="268" y="278" width="578" height="30" rx="8" fill="#2f5d50"/>
+    <rect x="720" y="370" width="230" height="240" rx="6" fill="#e6dccb"/>
+    <rect x="700" y="348" width="270" height="26" rx="7" fill="#2f5d50"/>
+
+    <rect x="330" y="360" width="196" height="186" rx="4" fill="url(#glass)"/>
+    <rect x="428" y="360" width="8" height="186" fill="#f8f4eb" opacity=".85"/>
+    <rect x="330" y="450" width="196" height="8" fill="#f8f4eb" opacity=".85"/>
+
+    <rect x="562" y="360" width="128" height="118" rx="4" fill="url(#glass)"/>
+    <rect x="562" y="484" width="128" height="70" rx="4" fill="#c99a63"/>
+
+    <rect x="738" y="402" width="190" height="150" rx="4" fill="url(#glass)"/>
+    <rect x="832" y="402" width="7" height="150" fill="#f8f4eb" opacity=".85"/>
+
+    <rect x="744" y="590" width="92" height="20" fill="#c7b9a3"/>
+    <rect x="336" y="610" width="400" height="18" rx="6" fill="#cbbda7"/>
+  </g>
+
+  <g fill="#3d6b58">
+    <circle cx="196" cy="470" r="74"/>
+    <circle cx="146" cy="502" r="52"/>
+    <circle cx="246" cy="516" r="44"/>
+    <rect x="186" y="522" width="18" height="112" rx="8" fill="#7a5a3a"/>
+  </g>
+
+  <g fill="#4e8069">
+    <circle cx="1016" cy="500" r="62"/>
+    <circle cx="1072" cy="528" r="42"/>
+    <circle cx="978" cy="538" r="38"/>
+    <rect x="1008" y="548" width="16" height="92" rx="7" fill="#7a5a3a"/>
+  </g>
+
+  <path d="M560 690h160l-48-72H608Z" fill="#d9cbb5"/>
+  <path d="M560 690h160" stroke="#c3b29a" stroke-width="6"/>
+
+  <g fill="none" stroke="#6d8c7d" stroke-width="5" stroke-linecap="round" opacity=".7">
+    <path d="M126 226c18-18 36-18 54 0"/>
+    <path d="M196 196c14-14 28-14 42 0"/>
+  </g>
+</svg>
