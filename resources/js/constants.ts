@@ -1,4 +1,4 @@
-import type { LeadStatus, Operation } from './types';
+import type { LeadStatus, Operation, TestimonialService, TestimonialStatus } from './types';
 
 export const APP_NAME = import.meta.env.VITE_APP_NAME || 'Roots Inmobiliaria';
 
@@ -32,6 +32,19 @@ export const LEAD_STATUSES: { value: LeadStatus; label: string }[] = [
     { value: 'contactado', label: 'Contactado' },
     { value: 'negociacion', label: 'En negociación' },
     { value: 'cerrado', label: 'Cerrado' },
+];
+
+export const TESTIMONIAL_SERVICES: { value: TestimonialService; label: string }[] = [
+    { value: 'compra', label: 'Compré mi propiedad' },
+    { value: 'renta', label: 'Renté una propiedad' },
+    { value: 'venta', label: 'Vendí mi propiedad' },
+    { value: 'administracion', label: 'Administraron mi propiedad' },
+];
+
+export const TESTIMONIAL_STATUSES: { value: TestimonialStatus; label: string }[] = [
+    { value: 'pendiente', label: 'Pendiente' },
+    { value: 'aprobado', label: 'Aprobado' },
+    { value: 'rechazado', label: 'Rechazado' },
 ];
 
 export const PROPERTY_TYPES = ['Casa', 'Departamento', 'Penthouse', 'Loft'];

@@ -4,10 +4,12 @@ use App\Http\Controllers\Api\Admin\LeadController as AdminLeadController;
 use App\Http\Controllers\Api\Admin\PropertyController as AdminPropertyController;
 use App\Http\Controllers\Api\Admin\RoleController as AdminRoleController;
 use App\Http\Controllers\Api\Admin\StatsController as AdminStatsController;
+use App\Http\Controllers\Api\Admin\TestimonialController as AdminTestimonialController;
 use App\Http\Controllers\Api\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\LeadController;
 use App\Http\Controllers\Api\PropertyController;
+use App\Http\Controllers\Api\TestimonialController;
 use App\Http\Controllers\Api\VisitController;
 use Illuminate\Support\Facades\Route;
 
@@ -21,6 +23,8 @@ Route::get('/properties', [PropertyController::class, 'index']);
 Route::get('/properties/{property}', [PropertyController::class, 'show']);
 
 Route::post('/leads', [LeadController::class, 'store'])->middleware('throttle:20,1');
+Route::get('/testimonials', [TestimonialController::class, 'index']);
+Route::post('/testimonials', [TestimonialController::class, 'store'])->middleware('throttle:5,1');
 Route::post('/visits', [VisitController::class, 'store'])->middleware('throttle:60,1');
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:6,1');
 
@@ -54,6 +58,15 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/stats', [AdminStatsController::class, 'index'])
         ->middleware('permission:stats.view');
+
+    Route::get('/testimonials', [AdminTestimonialController::class, 'index'])
+        ->middleware('permission:testimonials.view');
+
+    Route::patch('/testimonials/{testimonial}', [AdminTestimonialController::class, 'update'])
+        ->middleware('permission:testimonials.update');
+
+    Route::delete('/testimonials/{testimonial}', [AdminTestimonialController::class, 'destroy'])
+        ->middleware('permission:testimonials.delete');
 
     Route::get('/users', [AdminUserController::class, 'index'])
         ->middleware('permission:users.view');

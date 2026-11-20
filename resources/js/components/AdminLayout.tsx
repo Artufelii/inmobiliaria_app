@@ -14,6 +14,7 @@ const NAV_ITEMS: NavItem[] = [
     { to: '/admin/propiedades', label: 'Propiedades', permission: 'properties.view' },
     { to: '/admin/embudo', label: 'Embudo de ventas', permission: 'leads.view' },
     { to: '/admin/estadisticas', label: 'Estadísticas', permission: 'stats.view' },
+    { to: '/admin/testimonios', label: 'Testimonios', permission: 'testimonials.view' },
     { to: '/admin/usuarios', label: 'Usuarios', permission: 'users.view' },
     { to: '/admin/roles', label: 'Roles', permission: 'roles.view' },
 ];

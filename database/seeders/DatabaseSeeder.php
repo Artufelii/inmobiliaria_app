@@ -12,6 +12,7 @@ class DatabaseSeeder extends Seeder
             RolePermissionSeeder::class,
             AdminUserSeeder::class,
             PropertySeeder::class,
+            TestimonialSeeder::class,
         ]);
     }
 }

@@ -32,6 +32,13 @@
 - Los seeders se ejecutan antes de `php artisan optimize` por el uso de `env()`.
 - Verificar `/up`, el inicio de sesión, la subida de imágenes y `storage/logs/laravel.log`.
 
+## Testimonios
+- Los testimonios enviados desde el sitio quedan en `pendiente` y solo se publican tras aprobación en el dashboard.
+- El correo y el teléfono son privados: nunca se devuelven en endpoints públicos.
+- Los servicios y estados visibles se mantienen en español.
+- El anti-spam usa honeypot y `throttle`, sin dependencias externas.
+- Editar un testimonio antes de aprobarlo es parte de la moderación.
+
 ## Verificación
 - test unitarios para probar que las funciones esten entregando la información correctamente.
 

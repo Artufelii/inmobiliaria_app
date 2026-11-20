@@ -14,12 +14,14 @@ import { AdminLeadsPage } from './pages/admin/LeadsPage';
 import { AdminPropertiesPage } from './pages/admin/PropertiesPage';
 import { AdminRolesPage } from './pages/admin/RolesPage';
 import { AdminStatsPage } from './pages/admin/StatsPage';
+import { AdminTestimonialsPage } from './pages/admin/TestimonialsPage';
 import { AdminUsersPage } from './pages/admin/UsersPage';
 
 const DASHBOARD_HOME = [
     { permission: 'properties.view', path: 'propiedades' },
     { permission: 'leads.view', path: 'embudo' },
     { permission: 'stats.view', path: 'estadisticas' },
+    { permission: 'testimonials.view', path: 'testimonios' },
     { permission: 'users.view', path: 'usuarios' },
     { permission: 'roles.view', path: 'roles' },
 ];
@@ -75,6 +77,14 @@ createRoot(container).render(
                             element={
                                 <RequirePermission permission="stats.view">
                                     <AdminStatsPage />
+                                </RequirePermission>
+                            }
+                        />
+                        <Route
+                            path="testimonios"
+                            element={
+                                <RequirePermission permission="testimonials.view">
+                                    <AdminTestimonialsPage />
                                 </RequirePermission>
                             }
                         />

@@ -44,4 +44,32 @@ return [
         'Loft',
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Tipos de testimonio
+    |--------------------------------------------------------------------------
+    |
+    | Se usan para validar y etiquetar la experiencia del cliente.
+    |
+    */
+
+    'testimonial_services' => [
+        'compra' => 'Compré mi propiedad',
+        'renta' => 'Renté una propiedad',
+        'venta' => 'Vendí mi propiedad',
+        'administracion' => 'Administraron mi propiedad',
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Estados de los testimonios
+    |--------------------------------------------------------------------------
+    */
+
+    'testimonial_statuses' => [
+        'pendiente' => 'Pendiente',
+        'aprobado' => 'Aprobado',
+        'rechazado' => 'Rechazado',
+    ],
+
 ];

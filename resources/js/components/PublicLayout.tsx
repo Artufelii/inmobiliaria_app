@@ -9,6 +9,7 @@ const navigation = [
     { label: 'Propiedades', href: '/#propiedades' },
     { label: 'Nosotros', href: '/#nosotros' },
     { label: 'Servicios', href: '/#servicios' },
+    { label: 'Testimonios', href: '/#testimonios' },
     { label: 'Contacto', href: '/#contacto' },
 ];
 

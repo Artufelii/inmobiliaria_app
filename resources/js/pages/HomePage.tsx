@@ -5,6 +5,7 @@ import { EmptyState } from '../components/EmptyState';
 import { Icon } from '../components/Icon';
 import { LoadingState } from '../components/LoadingState';
 import { PropertyCard } from '../components/PropertyCard';
+import { TestimonialsSection } from '../components/TestimonialsSection';
 import { CONTACT_EMAIL, CONTACT_PHONE, SERVICES } from '../constants';
 import { api } from '../lib/api';
 import type { Operation, Property } from '../types';
@@ -305,6 +306,8 @@ export function HomePage() {
                     </div>
                 </div>
             </section>
+
+            <TestimonialsSection />
 
             <section id="contacto" className="section contact-section">
                 <div className="container contact-grid">

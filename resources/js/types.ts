@@ -27,6 +27,27 @@ export interface Lead {
     created_at: string;
 }
 
+export type TestimonialService = 'compra' | 'renta' | 'venta' | 'administracion';
+
+export type TestimonialStatus = 'pendiente' | 'aprobado' | 'rechazado';
+
+export interface Testimonial {
+    id: number;
+    name: string;
+    service: TestimonialService;
+    rating: number;
+    comment: string;
+    published_at: string | null;
+}
+
+export interface AdminTestimonial extends Testimonial {
+    email: string;
+    phone: string | null;
+    status: TestimonialStatus;
+    consent_at: string | null;
+    created_at: string;
+}
+
 export interface Permission {
     id: number;
     name: string;

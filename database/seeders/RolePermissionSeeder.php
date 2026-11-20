@@ -25,6 +25,10 @@ class RolePermissionSeeder extends Seeder
 
             'stats.view' => 'Ver estadísticas',
 
+            'testimonials.view' => 'Ver testimonios',
+            'testimonials.update' => 'Moderar testimonios',
+            'testimonials.delete' => 'Eliminar testimonios',
+
             'users.view' => 'Ver usuarios',
             'users.create' => 'Crear usuarios',
             'users.update' => 'Editar usuarios',
@@ -54,6 +58,8 @@ class RolePermissionSeeder extends Seeder
                     'leads.view',
                     'leads.update',
                     'stats.view',
+                    'testimonials.view',
+                    'testimonials.update',
                 ],
             ],
             'editor' => [
@@ -71,6 +77,7 @@ class RolePermissionSeeder extends Seeder
                     'properties.view',
                     'leads.view',
                     'stats.view',
+                    'testimonials.view',
                 ],
             ],
         ];

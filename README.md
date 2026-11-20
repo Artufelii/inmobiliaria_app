@@ -19,6 +19,7 @@ Aplicación web para una inmobiliaria: sitio público para mostrar propiedades y
 - Página de detalle de cada propiedad.
 - Formulario de contacto con nombre completo, correo, número de contacto y asunto.
 - Los contactos se guardan automáticamente en el embudo de ventas.
+- Sección de testimonios con experiencias de clientes y formulario público para compartirlas.
 
 ### Dashboard privado
 
@@ -26,6 +27,7 @@ Aplicación web para una inmobiliaria: sitio público para mostrar propiedades y
 - Alta, edición y eliminación de propiedades (con imagen opcional, reemplazo o retiro de la imagen actual).
 - Embudo de ventas con etapas: nuevo, contactado, en negociación y cerrado.
 - Estadísticas de visitas totales, últimos 7 días y propiedades más visitadas.
+- Moderación de testimonios: aprobar, rechazar, editar y eliminar antes de publicarlos.
 - Administración de usuarios del equipo y asignación de uno o varios roles.
 - Administración de roles y permisos granulares por módulo.
 
@@ -38,13 +40,17 @@ Roles creados por el seeder:
 | Rol | Acceso principal |
 | --- | --- |
 | `admin` | Acceso total. Omite la verificación de permisos. |
-| `agente` | Ver y editar propiedades, gestionar contactos y ver estadísticas. |
+| `agente` | Ver y editar propiedades, gestionar contactos, ver estadísticas y moderar testimonios. |
 | `editor` | Crear, editar y eliminar propiedades. |
-| `consulta` | Solo lectura de propiedades, contactos y estadísticas. |
+| `consulta` | Solo lectura de propiedades, contactos, estadísticas y testimonios. |
 
-Permisos disponibles: `properties.view`, `properties.create`, `properties.update`, `properties.delete`, `leads.view`, `leads.update`, `stats.view`, `users.view`, `users.create`, `users.update`, `users.delete`, `roles.view` y `roles.manage`.
+Permisos disponibles: `properties.view`, `properties.create`, `properties.update`, `properties.delete`, `leads.view`, `leads.update`, `stats.view`, `testimonials.view`, `testimonials.update`, `testimonials.delete`, `users.view`, `users.create`, `users.update`, `users.delete`, `roles.view` y `roles.manage`.
 
 El dashboard oculta las secciones y acciones que el usuario no puede usar, y la API valida cada permiso con el middleware `permission`.
+
+### Testimonios
+
+Los clientes envían su experiencia desde la sección "Testimonios" de la página principal. El testimonio queda en estado `pendiente` y solo se publica cuando un usuario con permiso `testimonials.update` lo aprueba. El correo y el teléfono se guardan para contacto y nunca se muestran en el sitio.
 
 > El rol `admin` no se puede eliminar ni cambiar de identificador. Tampoco se puede eliminar la propia cuenta ni dejar la aplicación sin al menos un administrador.
 
@@ -54,6 +60,7 @@ El dashboard oculta las secciones y acciones que el usuario no puede usar, y la 
 - Composer.
 - Node.js 20 o superior y npm.
 - MySQL 8+ o MariaDB 10.6+ en ejecución.
+- Para ejecutar las pruebas: extensión `pdo_sqlite` (PHP usa SQLite en memoria). En Arch Linux: `sudo pacman -S php-sqlite`.
 
 ## Instalación local
 
@@ -234,7 +241,7 @@ php artisan optimize
 
 Los seeders deben ejecutarse **antes** de `php artisan optimize`: `AdminUserSeeder` lee `ADMIN_*` con `env()` y, con la configuración cacheada, devolvería `null`.
 
-No ejecutes `php artisan db:seed --force` completo en producción: también crearía las propiedades de ejemplo.
+No ejecutes `php artisan db:seed --force` completo en producción: también crearía las propiedades y los testimonios de ejemplo.
 
 ### 6. Configurar Nginx y PHP
 
@@ -346,6 +353,9 @@ npm run build
 # Reiniciar la base de datos con datos de ejemplo
 php artisan migrate:fresh --seed
 
+# Crear solo los testimonios de ejemplo
+php artisan db:seed --class=TestimonialSeeder --force
+
 # Listar las rutas de la aplicación
 php artisan route:list --except-vendor
 
@@ -362,7 +372,7 @@ app/Http/Middleware/             Verificación de permisos y respuestas JSON
 app/Http/Requests/               Validaciones de formularios
 app/Models/                      Modelos Property, Lead, Visit, User, Role y Permission
 database/migrations/             Tablas de propiedades, contactos, visitas y RBAC
-database/seeders/                Roles, permisos, administrador y propiedades de ejemplo
+database/seeders/                Roles, permisos, administrador, propiedades y testimonios de ejemplo
 resources/js/                    Aplicación React y TypeScript
 resources/js/pages/admin/        Pantallas de propiedades, embudo, estadísticas, usuarios y roles
 resources/css/app.css            Diseño responsivo del sitio y dashboard
@@ -376,6 +386,7 @@ public/images/                   Ilustraciones de ejemplo
 
 - Las imágenes subidas desde el dashboard se guardan en `storage/app/public/properties` y se sirven mediante el enlace `public/storage`.
 - Las propiedades de ejemplo usan ilustraciones SVG locales, por lo que no requieren conexión a internet.
+- Los testimonios enviados desde el sitio quedan pendientes hasta que se aprueban en el dashboard; el correo y el teléfono nunca se publican.
 - Las visitas se registran al abrir la página principal y al consultar el detalle de una propiedad.
 - Al cambiar los roles de un usuario, sus permisos se actualizan en la API de inmediato; el frontend los vuelve a leer en el siguiente inicio de sesión.
 - Los usuarios adicionales se crean desde **Dashboard → Usuarios** con el rol o roles que necesiten.
