@@ -4,7 +4,7 @@
 ## Stack y estructura
 - Laravel para el backend y manejos de datos.
 - React con typescript para el frontend e interfaces de usuario.
-- mysql como base de datos relacional.
+- MariaDB 11.8 como base de datos relacional (driver `mysql` de Laravel).
 - git para control de versiones y colaboración en el proyecto.
 
 ## Convenciones
@@ -23,13 +23,14 @@
 - 🚫 Nunca: cambios que requieran modificar otros archivos o en el sistema operativo.
 
 ## Despliegue
-- Producción: Ubuntu 24.04 + Nginx + PHP 8.4-FPM + MySQL 8, sin Docker.
+- Producción: Ubuntu 26.04 LTS + Nginx + PHP 8.5-FPM + MariaDB 11.8, sin Docker.
 - DocumentRoot siempre en `public/`; nunca exponer la raíz del proyecto.
-- PHP ≥ 8.4 obligatorio por el `composer.lock` actual (Symfony 8.1).
+- PHP ≥ 8.4.1 obligatorio por el `composer.lock` actual (Symfony 8.1); producción usa 8.5.
 - El frontend se compila en local; `public/build` se versiona en git.
 - `public/hot` nunca se sube ni se versiona.
 - Secretos solo en el `.env` del servidor (permisos 640), nunca en el repositorio.
 - Los seeders se ejecutan antes de `php artisan optimize` por el uso de `env()`.
+- `storage` y `bootstrap/cache` en 775 con grupo `www-data`; `deploy.sh` lo reaplica en cada despliegue.
 - Verificar `/up`, el inicio de sesión, la subida de imágenes y `storage/logs/laravel.log`.
 
 ## Testimonios

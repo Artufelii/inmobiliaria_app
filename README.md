@@ -4,10 +4,10 @@ Aplicación web para una inmobiliaria: sitio público para mostrar propiedades y
 
 ## Tecnologías
 
-- **Backend:** Laravel 12, Laravel Sanctum (tokens), MySQL.
+- **Backend:** Laravel 12, Laravel Sanctum (tokens), MariaDB.
 - **Frontend:** React 19, TypeScript, React Router 7, Axios y Vite 7.
 - **Estilos:** CSS propio, diseño responsivo.
-- **Base de datos:** MySQL 8+ o MariaDB 10.6+.
+- **Base de datos:** MariaDB 11.8 (o MySQL 8+).
 
 ## Funcionalidades
 
@@ -56,10 +56,10 @@ Los clientes envían su experiencia desde la sección "Testimonios" de la págin
 
 ## Requisitos
 
-- PHP 8.4 o superior con las extensiones `pdo_mysql`, `mbstring`, `openssl`, `tokenizer`, `xml`, `ctype`, `json`, `fileinfo`, `gd`, `bcmath`, `intl` y `zip`. El `composer.lock` actual requiere PHP ≥ 8.4.1.
+- PHP 8.5 con las extensiones `pdo_mysql`, `mbstring`, `openssl`, `tokenizer`, `xml`, `ctype`, `json`, `fileinfo`, `gd`, `bcmath`, `intl` y `zip`. El `composer.lock` actual exige como mínimo PHP 8.4.1.
 - Composer.
 - Node.js 20 o superior y npm.
-- MySQL 8+ o MariaDB 10.6+ en ejecución.
+- MariaDB 11.8 (o MySQL 8+) en ejecución.
 - Para ejecutar las pruebas: extensión `pdo_sqlite` (PHP usa SQLite en memoria). En Arch Linux: `sudo pacman -S php-sqlite`.
 
 ## Instalación local
@@ -153,24 +153,29 @@ El resultado queda en `public/build`, que se versiona en git. Las variables `VIT
 
 ## Despliegue en producción (Ubuntu + Nginx)
 
-Guía para un VPS con **Ubuntu 24.04**, **Nginx**, **PHP 8.4-FPM** y **MySQL 8**. La aplicación vive en `/var/www/roots` y el único directorio expuesto es `public/`.
+Guía para un VPS con **Ubuntu 26.04 LTS**, **Nginx**, **PHP 8.5-FPM** y **MariaDB 11.8**. La aplicación vive en `/var/www/roots` y el único directorio expuesto es `public/`.
 
-> El `composer.lock` requiere **PHP 8.4.1 o superior**. Ubuntu 24.04 instala PHP 8.3 por defecto, por eso se usa el PPA `ondrej/php`.
+> El `composer.lock` exige como mínimo **PHP 8.4.1**; producción usa **PHP 8.5**, incluido en los repositorios oficiales de Ubuntu 26.04 (no hace falta PPA).
 
 ### 1. Preparar el servidor
 
 ```bash
 sudo apt update && sudo apt upgrade -y
-sudo apt install -y nginx mysql-server ufw certbot python3-certbot-nginx unzip git
+sudo apt install -y nginx mariadb-server ufw certbot python3-certbot-nginx unzip git
 
-sudo add-apt-repository ppa:ondrej/php -y
-sudo apt update
-sudo apt install -y php8.4-fpm php8.4-cli php8.4-mysql php8.4-mbstring \
-  php8.4-xml php8.4-curl php8.4-zip php8.4-gd php8.4-bcmath php8.4-intl php8.4-opcache
+sudo apt install -y php8.5-fpm php8.5-cli php8.5-mysql php8.5-mbstring \
+  php8.5-xml php8.5-curl php8.5-zip php8.5-gd php8.5-bcmath php8.5-intl php8.5-opcache
 
 sudo ufw allow OpenSSH
 sudo ufw allow 'Nginx Full'
 sudo ufw enable
+```
+
+Verifica que PHP 8.5 quedó activo. Si el servidor tiene varias versiones instaladas, fija 8.5 como predeterminada:
+
+```bash
+php -v
+sudo update-alternatives --set php /usr/bin/php8.5
 ```
 
 Instala Composer:
@@ -189,6 +194,14 @@ sudo usermod -aG sudo,www-data deploy
 ```
 
 ### 2. Crear la base de datos
+
+Entra al cliente de MariaDB:
+
+```bash
+sudo mariadb
+```
+
+Y ejecuta:
 
 ```sql
 CREATE DATABASE inmobiliaria CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -248,8 +261,8 @@ No ejecutes `php artisan db:seed --force` completo en producción: también crea
 ```bash
 cd /var/www/roots
 
-sudo cp deploy/php/99-roots.ini /etc/php/8.4/fpm/conf.d/99-roots.ini
-sudo systemctl restart php8.4-fpm
+sudo cp deploy/php/99-roots.ini /etc/php/8.5/fpm/conf.d/99-roots.ini
+sudo systemctl restart php8.5-fpm
 
 sudo cp deploy/nginx/roots.conf /etc/nginx/sites-available/roots
 sudo ln -s /etc/nginx/sites-available/roots /etc/nginx/sites-enabled/roots
@@ -278,6 +291,13 @@ sudo find . -type f ! -path './vendor/*' ! -name 'artisan' ! -name '*.sh' -exec 
 sudo chmod +x artisan deploy/*.sh
 sudo chmod -R 775 storage bootstrap/cache
 chmod 640 .env
+```
+
+`storage` y `bootstrap/cache` deben quedar en **775** y con grupo `www-data`; `bootstrap` se mantiene en 755. Si el grupo no es `www-data`, PHP-FPM no podrá escribir logs, caché ni subidas. Comprueba con:
+
+```bash
+ls -ld storage bootstrap/cache
+namei -l storage/logs
 ```
 
 ### 9. Verificar
@@ -315,7 +335,7 @@ git pull origin main
 ./deploy/deploy.sh
 ```
 
-`deploy/deploy.sh` activa el modo mantenimiento, instala dependencias, migra, regenera cachés, ajusta permisos y recarga PHP-FPM. No ejecuta seeders.
+`deploy/deploy.sh` activa el modo mantenimiento, instala dependencias, migra, regenera cachés, ajusta permisos (incluidos **775** para `storage` y `bootstrap/cache`) y recarga PHP-FPM. No ejecuta seeders.
 
 ### 11. Respaldos
 
@@ -324,7 +344,7 @@ cd /var/www/roots
 ./deploy/backup.sh
 ```
 
-Genera un `mysqldump` comprimido y un `tar.gz` de `storage/app/public` en `~/backups`, conservando los últimos 7 días. Cron sugerido:
+Genera un volcado con `mysqldump` (en MariaDB 11.8 el binario es `mariadb-dump`, pero el alias `mysqldump` sigue disponible) comprimido y un `tar.gz` de `storage/app/public` en `~/backups`, conservando los últimos 7 días. Cron sugerido:
 
 ```cron
 0 3 * * * /var/www/roots/deploy/backup.sh >> /var/www/roots/storage/logs/backup.log 2>&1
@@ -334,10 +354,11 @@ Genera un `mysqldump` comprimido y un `tar.gz` de `storage/app/public` en `~/bac
 
 | Síntoma | Causa probable |
 | --- | --- |
-| Error 502 | PHP-FPM no está activo o el socket no coincide con `php8.4-fpm.sock`. |
+| Error 502 | PHP-FPM no está activo o el socket no coincide con `php8.5-fpm.sock`. |
 | Error 404 en rutas de React | Falta `try_files $uri $uri/ /index.php?$query_string` o el `root` no apunta a `public/`. |
 | Página en blanco o assets 404 | Se subió `public/hot` o falta `public/build`. |
 | Error 500 | Revisa `storage/logs/laravel.log` y los permisos de `storage` y `bootstrap/cache`. |
+| Error 500 al subir imágenes o escribir logs | `storage` o `bootstrap/cache` no están en 775 o su grupo no es `www-data`. |
 | La contraseña del admin cambia sola | Se ejecutó `AdminUserSeeder` de nuevo: usa `updateOrCreate`. |
 | Laravel genera URLs `http://` | Falta `fastcgi_param HTTPS $https if_not_empty` en Nginx. |
 

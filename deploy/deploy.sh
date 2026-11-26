@@ -12,7 +12,7 @@ set -euo pipefail
 
 APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PHP_BIN="${PHP_BIN:-php}"
-PHP_FPM_SERVICE="${PHP_FPM_SERVICE:-php8.4-fpm}"
+PHP_FPM_SERVICE="${PHP_FPM_SERVICE:-php8.5-fpm}"
 
 log() {
     printf '\n[deploy] %s\n' "$*"
@@ -56,7 +56,8 @@ log "Regenerando cachés de configuración, rutas y vistas"
 "$PHP_BIN" artisan optimize
 
 log "Ajustando permisos"
-chmod -R ug+rwX storage bootstrap/cache
+chmod -R 775 storage bootstrap/cache
+chgrp -R www-data storage bootstrap/cache 2>/dev/null || true
 chmod 640 .env
 
 log "Recargando PHP-FPM"
