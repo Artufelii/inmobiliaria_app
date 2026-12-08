@@ -4,6 +4,14 @@ Aplicación web para una inmobiliaria: sitio público para mostrar propiedades y
 
 ![CI](https://github.com/Artufelii/inmobiliaria_app/actions/workflows/ci.yml/badge.svg)
 
+## Capturas
+
+![Página de inicio en escritorio](docs/screenshots/home.webp)
+
+![Sección de servicios](docs/screenshots/services.webp)
+
+<img src="docs/screenshots/mobile.webp" alt="Vista móvil" width="320">
+
 ## Tecnologías
 
 - **Backend:** Laravel 12, Laravel Sanctum (tokens), MySQL.
