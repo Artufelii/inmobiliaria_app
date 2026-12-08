@@ -2,6 +2,8 @@
 
 Aplicación web para una inmobiliaria: sitio público para mostrar propiedades y captar contactos, más un dashboard privado para administrar inmuebles, dar seguimiento al embudo de ventas y consultar estadísticas de visitas.
 
+![CI](https://github.com/Artufelii/inmobiliaria_app/actions/workflows/ci.yml/badge.svg)
+
 ## Tecnologías
 
 - **Backend:** Laravel 12, Laravel Sanctum (tokens), MySQL.
@@ -112,7 +114,7 @@ Los clientes envían su experiencia desde la sección "Testimonios" de la págin
 
 Las credenciales se crean a partir de las variables `ADMIN_*` del archivo `.env` al ejecutar los seeders. Define tu correo y contraseña antes de ejecutar `php artisan migrate --seed`:
 
-```bash
+```dotenv
 ADMIN_NAME="Administrador"
 ADMIN_EMAIL="admin@inmobiliaria.test"
 ADMIN_PASSWORD="una-contrasena-larga"
@@ -152,6 +154,14 @@ npm run build
 ```
 
 El resultado queda en `public/build`, que se versiona en git. Las variables `VITE_*` se incrustan en el bundle, así que vuelve a compilar y desplegar si cambias `VITE_APP_NAME`, `VITE_CONTACT_EMAIL` o `VITE_CONTACT_PHONE`.
+
+## Pruebas
+
+```bash
+composer test
+```
+
+Las pruebas usan SQLite en memoria, así que no necesitan MySQL. Cubren la moderación de testimonios y la validación de permisos.
 
 ## Despliegue en producción (Ubuntu + Nginx)
 
