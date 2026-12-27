@@ -2,6 +2,16 @@
 
 Aplicación web para una inmobiliaria: sitio público para mostrar propiedades y captar contactos, más un dashboard privado para administrar inmuebles, dar seguimiento al embudo de ventas y consultar estadísticas de visitas.
 
+![CI](https://github.com/Artufelii/inmobiliaria_app/actions/workflows/ci.yml/badge.svg)
+
+## Capturas
+
+![Página de inicio en escritorio](docs/screenshots/home.webp)
+
+![Sección de servicios](docs/screenshots/services.webp)
+
+<img src="docs/screenshots/mobile.webp" alt="Vista móvil" width="320">
+
 ## Tecnologías
 
 - **Backend:** Laravel 12, Laravel Sanctum (tokens), MariaDB.
@@ -80,10 +90,10 @@ Los clientes envían su experiencia desde la sección "Testimonios" de la págin
    FLUSH PRIVILEGES;
    ```
 
-3. Crea el archivo `.env` a partir del entorno de desarrollo:
+3. Crea el archivo `.env` a partir de la plantilla:
 
    ```bash
-   cp .env.development .env
+   cp .env.example .env
    php artisan key:generate
    ```
 
@@ -110,24 +120,26 @@ Los clientes envían su experiencia desde la sección "Testimonios" de la págin
 
 ### Acceso al dashboard
 
-Las credenciales se crean a partir de las variables `ADMIN_*` del archivo `.env` al ejecutar los seeders.
+Las credenciales se crean a partir de las variables `ADMIN_*` del archivo `.env` al ejecutar los seeders. Define tu correo y contraseña antes de ejecutar `php artisan migrate --seed`:
 
-Con `.env.development`:
+```dotenv
+ADMIN_NAME="Administrador"
+ADMIN_EMAIL="admin@inmobiliaria.test"
+ADMIN_PASSWORD="una-contrasena-larga"
+```
 
-- **Correo:** `admin@inmobiliaria.test`
-- **Contraseña:** `Inmobiliaria123!`
-
-> Cambia estas credenciales antes de publicar el sitio.
+Después inicia sesión en `/admin` con ese correo y esa contraseña. Cambia estos valores antes de publicar el sitio.
 
 ## Variables de entorno
 
-El proyecto incluye tres plantillas:
+El proyecto incluye dos plantillas versionadas:
 
 | Archivo | Uso |
 | --- | --- |
-| `.env.example` | Plantilla base para nuevos entornos. |
-| `.env.development` | Configuración local de desarrollo. |
+| `.env.example` | Plantilla base para desarrollo local. |
 | `.env.production` | Plantilla para el servidor de producción. |
+
+Tu archivo `.env` es local y no se versiona: se crea copiando una de las plantillas y ajustando los valores.
 
 Laravel siempre lee el archivo `.env`. En producción copia la plantilla y ajusta los valores:
 
@@ -150,6 +162,14 @@ npm run build
 ```
 
 El resultado queda en `public/build`, que se versiona en git. Las variables `VITE_*` se incrustan en el bundle, así que vuelve a compilar y desplegar si cambias `VITE_APP_NAME`, `VITE_CONTACT_EMAIL` o `VITE_CONTACT_PHONE`.
+
+## Pruebas
+
+```bash
+composer test
+```
+
+Las pruebas usan SQLite en memoria, así que no necesitan MySQL. Cubren la moderación de testimonios y la validación de permisos.
 
 ## Despliegue en producción (Ubuntu + Nginx)
 
